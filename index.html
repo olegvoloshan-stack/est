@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>EST Group</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14295a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="EST Group">
+<meta name="application-name" content="EST Group">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden;-webkit-text-size-adjust:100%}
+body{padding-top:env(safe-area-inset-top);box-sizing:border-box;font-family:-apple-system,system-ui,Roboto,sans-serif}
+#app{border:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .35s}
+#app.on{opacity:1}
+#sp{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#fff;transition:opacity .35s}
+#sp img{width:132px;height:132px}
+#sp .b{display:flex;gap:5px;height:26px;align-items:flex-end}
+#sp .b i{width:6px;height:100%;border-radius:3px;background:#14295a;transform-origin:bottom;animation:b 1s ease-in-out infinite}
+#sp .b i:nth-child(2){animation-delay:.12s;background:#0f5c8c}#sp .b i:nth-child(3){animation-delay:.24s}
+@keyframes b{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+#sp a{display:none;font-size:14px;color:#0f5c8c;text-decoration:none;border:1px solid #d5dde3;border-radius:8px;padding:9px 14px}
+#sp.slow a{display:block}
+#off{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#14295a;color:#fff;font-size:14px;border-radius:10px;padding:10px 14px;text-align:center}
+</style>
+</head>
+<body>
+<div id="sp"><img src="icon-512.png" alt="EST Group"><div class="b"><i></i><i></i><i></i></div><a id="dir" target="_blank" rel="noopener">Открыть в браузере</a></div>
+<iframe id="app" title="EST Group" allow="fullscreen; clipboard-write" allowfullscreen></iframe>
+<div id="off">Нет интернета — сайт откроется, когда связь появится</div>
+<script>
+// адрес сайта (Google Apps Script)
+var APP = 'https://script.google.com/macros/s/AKfycbxXuFnthwtRDQjgjoXlZirG-CwrDM41_18R__d5nT8TP5LCJZBv9-A9dpqf-z97iL_T1Q/exec';
+var f = document.getElementById('app'), sp = document.getElementById('sp');
+document.getElementById('dir').href = APP;
+f.onload = function () { f.className = 'on'; sp.style.opacity = '0'; setTimeout(function () { sp.style.display = 'none'; }, 400); };
+f.src = APP;
+setTimeout(function () { sp.className = 'slow'; }, 9000);   // если долго — ссылка «Открыть в браузере»
+function net() { document.getElementById('off').style.display = navigator.onLine ? 'none' : 'block'; }
+addEventListener('online', function () { net(); if (!f.className) f.src = APP; }); addEventListener('offline', net); net();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
